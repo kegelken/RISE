@@ -1,0 +1,44 @@
+name: StandUpTimer
+options:
+  bundleIdPrefix: com.standuptimer
+  deploymentTarget:
+    macOS: "13.0"
+  xcodeVersion: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: 5.9
+    MACOSX_DEPLOYMENT_TARGET: 13.0
+    ENABLE_HARDENED_RUNTIME: YES
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+targets:
+  StandUpTimer:
+    type: application
+    platform: macOS
+    sources: StandUpTimer
+    info:
+      path: StandUpTimer/Info.plist
+      properties:
+        CFBundleName: StandUpTimer
+        CFBundleIdentifier: com.standuptimer.app
+        LSMinimumSystemVersion: "13.0"
+        NSPrincipalClass: NSApplication
+        NSHighResolutionCapable: true
+        NSUserNotificationAlertStyle: alert
+    entitlements:
+      path: StandUpTimer/StandUpTimer.entitlements
+      properties:
+        com.apple.security.app-sandbox: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.standuptimer.app
+  StandUpTimerTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: StandUpTimerTests
+    dependencies:
+      - target: StandUpTimer
+    settings:
+      base:
+        BUNDLE_LOADER: $(TEST_HOST)
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/StandUpTimer.app/Contents/MacOS/StandUpTimer
