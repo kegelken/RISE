@@ -1,6 +1,7 @@
-# Claude Code
+# Claude Code / Superpowers
 .claude/
 .superpowers/
+docs/superpowers/
 
 # macOS
 .DS_Store
