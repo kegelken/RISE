@@ -32,6 +32,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.standuptimer.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
   StandUpTimerTests:
     type: bundle.unit-test
     platform: macOS
@@ -42,3 +43,4 @@ targets:
       base:
         BUNDLE_LOADER: $(TEST_HOST)
         TEST_HOST: $(BUILT_PRODUCTS_DIR)/StandUpTimer.app/Contents/MacOS/StandUpTimer
+        GENERATE_INFOPLIST_FILE: YES
