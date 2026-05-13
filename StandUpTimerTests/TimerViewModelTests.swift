@@ -4,6 +4,16 @@ import XCTest
 @MainActor
 final class TimerViewModelTests: XCTestCase {
 
+    override func setUp() {
+        super.setUp()
+        UserDefaults.standard.removeObject(forKey: "appTheme")
+    }
+
+    override func tearDown() {
+        UserDefaults.standard.removeObject(forKey: "appTheme")
+        super.tearDown()
+    }
+
     func test_initialState_isReady() {
         let vm = TimerViewModel()
         XCTAssertEqual(vm.state, .ready)
@@ -51,5 +61,23 @@ final class TimerViewModelTests: XCTestCase {
         XCTAssertFalse(vm.isPaused)
         XCTAssertEqual(vm.state, .standing)
         XCTAssertEqual(vm.timeRemaining, 120)
+    }
+
+    func test_defaultTheme_isR2D2() {
+        let vm = TimerViewModel()
+        XCTAssertEqual(vm.theme, .r2d2)
+    }
+
+    func test_setTheme_persistsToUserDefaults() {
+        let vm = TimerViewModel()
+        vm.setTheme(.pikachu)
+        XCTAssertEqual(vm.theme, .pikachu)
+        XCTAssertEqual(UserDefaults.standard.string(forKey: "appTheme"), "pikachu")
+    }
+
+    func test_allThemes_haveDisplayName() {
+        for theme in AppTheme.allCases {
+            XCTAssertFalse(theme.displayName.isEmpty)
+        }
     }
 }

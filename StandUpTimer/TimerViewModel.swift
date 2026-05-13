@@ -28,6 +28,20 @@ class TimerViewModel: ObservableObject {
         set { UserDefaults.standard.set(newValue, forKey: "standupDuration") }
     }
 
+    var theme: AppTheme {
+        get {
+            AppTheme(rawValue: UserDefaults.standard.string(forKey: "appTheme") ?? "") ?? .r2d2
+        }
+        set {
+            UserDefaults.standard.set(newValue.rawValue, forKey: "appTheme")
+            objectWillChange.send()
+        }
+    }
+
+    func setTheme(_ theme: AppTheme) {
+        self.theme = theme
+    }
+
     private var timerCancellable: AnyCancellable?
 
     init() {

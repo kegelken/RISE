@@ -19,6 +19,7 @@ struct StandUpTimerApp: App {
             ContentView()
                 .environmentObject(viewModel)
         }
-        .windowResizability(.contentSize)
+        .windowResizability(.contentMinSize)
+        .defaultSize(width: 360, height: 260)
     }
 }

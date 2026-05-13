@@ -19,7 +19,8 @@ targets:
     info:
       path: StandUpTimer/Info.plist
       properties:
-        CFBundleName: StandUpTimer
+        CFBundleName: RISE
+        CFBundleDisplayName: RISE
         CFBundleIdentifier: com.standuptimer.app
         LSMinimumSystemVersion: "13.0"
         NSPrincipalClass: NSApplication
@@ -33,6 +34,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.standuptimer.app
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_NAME: RISE
   StandUpTimerTests:
     type: bundle.unit-test
     platform: macOS

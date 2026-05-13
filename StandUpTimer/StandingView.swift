@@ -4,25 +4,28 @@ struct StandingView: View {
     @EnvironmentObject var vm: TimerViewModel
 
     var body: some View {
+        let c = vm.theme.colors
         VStack(spacing: 8) {
             Text("Keep standing!")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(c.secondaryText)
             Text(formattedTime)
                 .font(.system(size: 32, weight: .semibold, design: .monospaced))
-                .foregroundStyle(.green)
-            ProgressView(value: vm.standingProgress)
-                .tint(.green)
+                .foregroundStyle(c.timerColor)
+            ThemedProgressBar(value: vm.standingProgress, colors: c)
                 .frame(width: 200)
             Button("Done early") {
                 vm.doneEarly()
             }
             .buttonStyle(.plain)
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(c.secondaryText)
         }
-        .frame(width: 280, height: 140)
-        .background(Material.regular)
+        .frame(minWidth: 280, maxWidth: .infinity, minHeight: 140, maxHeight: .infinity)
+        .background(
+            LinearGradient(colors: [c.backgroundStart, c.backgroundEnd],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+        )
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
